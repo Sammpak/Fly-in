@@ -1,5 +1,6 @@
 import sys
 from utils_classes import Connection, Drone_Parser, Connection_parser, Location, Location_parser
+from utils_classes import Graph
 
 
 def read_file(file_name: str):
@@ -21,12 +22,19 @@ def read_file(file_name: str):
 
     print(f"Drones loaded: {drone_parser.get_nbr_drone()}")
 
-    for conn in connection_parser.connections:
-        print(f"{conn.get_links()}, {conn.get_max_link_capacity()}")
+    connection_parser.show_con()
+    location_parser.show_loc()
 
-    for loc in location_parser.locations:
-        print(f"{loc.get_name()}, {loc.get_coords()}, {loc.get_zone()},"
-              f"{loc.get_color()}, {loc.get_max_drones()}")
+    # link neightboor
+    graph = Graph()
+    for con in connection_parser.connections:
+        graph.link_neighbor(con)
+    graph.show_graph()
+
+
+    # start algo pro max
+
+    
 
 
 if __name__ == "__main__":

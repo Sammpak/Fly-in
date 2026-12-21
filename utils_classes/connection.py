@@ -38,3 +38,7 @@ class Connection_parser():
                 raise ValueError("la capacité doit être positive")
 
         self.connections.append(Connection((zone1, zone2), capacity))
+
+    def show_con(self):
+        for conn in self.connections:
+            print(f" {conn.get_links()}, {conn.get_max_link_capacity()}")

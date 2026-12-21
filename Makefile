@@ -1,6 +1,6 @@
 PYTHON := python3
 MAIN := fly_in.py
-CONFIG := 01_the_impossible_dream.txt
+CONFIG := 01_linear_path.txt
 
 .PHONY: install run debug clean lint lint-strict
 
