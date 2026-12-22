@@ -1,19 +1,32 @@
 # name : link a, link b
 from .connection import Connection
+from .location import Location
 
 
 class Graph:
     def __init__(self) -> None:
-        self.neighbors: dict[str, list[str]] = {}
+        self.neighbors: dict[Location, list[Location]] = {}
 
-    def link_neighbor(self, conn: Connection) -> None:
-        links = conn.get_links()
-        links = [links]
-        for link_a, link_b in links:
-            if link_a not in self.neighbors:
-                self.neighbors[link_a] = []
-            self.neighbors[link_a].append(link_b)
+    def link_neighbor(self, connections: list[Connection],
+                      locations: list[Location]) -> None:
+        print(" \n start graph \n")
 
-    def show_graph(self):
-        for key, value in self.neighbors.items():
-            print(f" {key}, {value}")
+        for loc in locations:
+            self.neighbors[loc] = []
+
+        # dict with name as str: object
+        loc_by_name: dict[str, Location] = {loc.get_name(): loc for loc in
+                                            locations}
+
+        for con in connections:
+            con_1, con_2 = con.get_links()
+            if con_1 not in loc_by_name or con_2 not in loc_by_name:
+                raise ValueError(f"zone inconnue dans {con_1}-{con_2}")
+            zone_1: Location = loc_by_name[con_1]
+            zone_2: Location = loc_by_name[con_2]
+
+            self.neighbors[zone_1].append(zone_2)
+            self.neighbors[zone_2].append(zone_1)
+
+    def get_neighbor(self):
+        return self.neighbors

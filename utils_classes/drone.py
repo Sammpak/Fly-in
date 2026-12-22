@@ -1,4 +1,16 @@
 # nb_drone
+class Drone():
+    def __init__(self, coord: tuple[int, int], nbr: int) -> None:
+        self._coord: tuple[int, int] = coord
+        self._nbr: int = nbr
+
+    def get_coord(self) -> tuple[int, int]:
+        return self._coord
+
+    def get_nbr(self) -> int:
+        return self._nbr
+
+
 class Drone_Parser():
     def __init__(self) -> None:
         self._nbr_drone = 0
@@ -13,3 +25,6 @@ class Drone_Parser():
 
     def get_nbr_drone(self) -> int:
         return self._nbr_drone
+
+    def get_drone(self, start_coord: tuple[int, int]) -> list[Drone]:
+        return [Drone(start_coord, i) for i in range(0, self.get_nbr_drone())]
