@@ -1,3 +1,3 @@
-from .live import Show_Board
+from .live import init_board
 
-__all__ = ["Show_Board"]
+__all__ = ["init_board"]

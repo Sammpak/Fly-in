@@ -1,7 +1,9 @@
 import sys
-from utils_classes import Connection, Drone_Parser, Connection_parser, Location, Location_parser
-from utils_classes import Graph, Drone
-from graphics import Show_Board
+from utils_classes import Connection, Connection_parser
+from utils_classes import Drone, Drone_Parser
+from utils_classes import Location, Location_parser
+from utils_classes import Graph
+from graphics import live
 
 
 def read_file(file_name: str):
@@ -21,24 +23,13 @@ def read_file(file_name: str):
             elif line.startswith(("hub:", "start_hub:", "end_hub:")):
                 location_parser.parse_line(line)
 
-    print(f"Drones loaded: {drone_parser.get_nbr_drone()}")
-
-    connection_parser.show_con()
-    location_parser.show_loc()
-
+    list_drone: list[Drone] = drone_parser.get_drone((0, 0))
     # link neightboor
     graph = Graph()
-    graph.link_neighbor(connection_parser.connections, location_parser.locations)
+    graph.link_neighbor(connection_parser.connections,
+                        location_parser.locations)
 
-    # create drone obj who start at start
-    list_drone: list[Drone] = drone_parser.get_drone((0, 0))
-    for drone in list_drone:
-        print(f"drone : {drone.get_nbr()}, {drone.get_coord()}")
-
-    # start algo pro max
-    # find all path
-    # find shortest path
-    Show_Board(graph.get_neighbor(), list_drone)
+    return (list_drone, connection_parser, location_parser, graph.get_neighbor())
 
 
 if __name__ == "__main__":
@@ -47,11 +38,31 @@ if __name__ == "__main__":
         sys.exit(1)
 
     try:
-        read_file(sys.argv[1])
+        list_drone: list[Drone]
+        connection_parser: Connection_parser
+        location_parser: Location_parser
+        graph: dict[Location, list[Location]]
 
+        list_drone, connection_parser, location_parser, graph = read_file(sys.argv[1])
 
+        print("List connection :")
+        for con in connection_parser.connections:
+            print(f" {con.get_links()} - Capacity: {con.get_max_link_capacity()}")
 
+        print("\nList location :")
+        for loc in location_parser.locations:
+            print(f" {loc.get_name()} | {loc.get_color()} | {loc.get_coords()}")
 
-        
+        print("\nNbr Drone:")
+        print(f" {len(list_drone)}")
+
+        print("\nLink :")
+        for key, value in graph.items():
+            print(f"{key.get_name()}")
+            for v in value:
+                print(f"- {v.get_name()}")
+
+        live.init_board(list_drone, graph)
+
     except Exception as e:
         print(f"An error occurred: {e}")
