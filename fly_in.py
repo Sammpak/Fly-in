@@ -29,7 +29,10 @@ def read_file(file_name: str):
     graph.link_neighbor(connection_parser.connections,
                         location_parser.locations)
 
-    return (list_drone, connection_parser, location_parser, graph.get_neighbor())
+    return (list_drone,
+            connection_parser,
+            location_parser,
+            graph.get_neighbor())
 
 
 if __name__ == "__main__":
@@ -43,15 +46,18 @@ if __name__ == "__main__":
         location_parser: Location_parser
         graph: dict[Location, list[Location]]
 
-        list_drone, connection_parser, location_parser, graph = read_file(sys.argv[1])
+        list_drone, connection_parser, location_parser, graph = read_file(
+            sys.argv[1])
 
         print("List connection :")
         for con in connection_parser.connections:
-            print(f" {con.get_links()} - Capacity: {con.get_max_link_capacity()}")
+            print(f" {con.get_links()} - Capacity:"
+                  f"{con.get_max_link_capacity()}")
 
         print("\nList location :")
         for loc in location_parser.locations:
-            print(f" {loc.get_name()} | {loc.get_color()} | {loc.get_coords()}")
+            print(f" {loc.get_name()} | {loc.get_color()} |"
+                  f"{loc.get_coords()}")
 
         print("\nNbr Drone:")
         print(f" {len(list_drone)}")
@@ -64,5 +70,8 @@ if __name__ == "__main__":
 
         live.init_board(list_drone, graph)
 
+        # algo testing
     except Exception as e:
+        print(f"An error occurred: {e}")
+    except (KeyboardInterrupt, EOFError) as e:
         print(f"An error occurred: {e}")

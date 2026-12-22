@@ -1,10 +1,10 @@
-from utils_classes import Drone, Connection_parser, Location_parser, Location
+from utils_classes import Drone, Location
 from .shape import draw_shape, draw_name, draw_drone, draw_line
 from .enum_helper import Color, Shape
 import pygame
 
 
-def generate_base_board():
+def generate_base_board() -> pygame.Surface:
     pygame.init()
     window = pygame.display.set_mode((3000, 1000))
     window.fill(Color.GREY.value)

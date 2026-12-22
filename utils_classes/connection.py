@@ -39,6 +39,6 @@ class Connection_parser():
 
         self.connections.append(Connection((zone1, zone2), capacity))
 
-    def show_con(self):
+    def show_con(self) -> None:
         for conn in self.connections:
             print(f" {conn.get_links()}, {conn.get_max_link_capacity()}")

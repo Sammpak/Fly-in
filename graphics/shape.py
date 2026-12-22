@@ -9,7 +9,8 @@ TEXT_BOARD_OFSET = 500
 DRONE_SIZE = 100
 
 
-def draw_shape(window: pygame.Surface, shape: Shape, color: str, coord: tuple[int, int]) -> None:
+def draw_shape(window: pygame.Surface, shape: Shape, color: str,
+               coord: tuple[int, int]) -> None:
     if shape == Shape.CUBE:
         # cube
         pygame.draw.rect(window, Color[color].value,
@@ -18,7 +19,8 @@ def draw_shape(window: pygame.Surface, shape: Shape, color: str, coord: tuple[in
                           CUBE_SIZE, CUBE_SIZE], 0)
 
 
-def draw_line(window: pygame.Surface, coord_1: tuple[int, int], coord_2: tuple[int, int]) -> None:
+def draw_line(window: pygame.Surface, coord_1: tuple[int, int],
+              coord_2: tuple[int, int]) -> None:
     start_pos = [coord_1[0] * GRID_SPACING + (CUBE_SIZE / 2) + BOARD_OFFSET,
                  coord_1[1] * GRID_SPACING + (CUBE_SIZE / 2) + BOARD_OFFSET]
 
@@ -27,7 +29,8 @@ def draw_line(window: pygame.Surface, coord_1: tuple[int, int], coord_2: tuple[i
     pygame.draw.line(window, (0, 0, 0), start_pos, end_pos, 5)
 
 
-def draw_name(window: pygame.Surface, coord: tuple[int, int], name: str):
+def draw_name(window: pygame.Surface, coord:
+              tuple[int, int], name: str) -> None:
     font = pygame.font.Font(None, 30)
     text_surface = font.render(name, True, Color.BLACK.value)
     window.blit(text_surface, (coord[0] * GRID_SPACING + TEXT_BOARD_OFSET,

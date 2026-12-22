@@ -78,7 +78,7 @@ class Location_parser():
         self.locations.append(
             Location(name, coords, zone, color, max_drones))
 
-    def show_loc(self):
+    def show_loc(self) -> None:
         for loc in self.locations:
             print(f" {loc.get_name()}, {loc.get_coords()}, {loc.get_zone()},"
                   f" {loc.get_color()}, {loc.get_max_drones()}")

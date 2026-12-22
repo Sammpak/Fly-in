@@ -28,5 +28,5 @@ class Graph:
             self.neighbors[zone_1].append(zone_2)
             self.neighbors[zone_2].append(zone_1)
 
-    def get_neighbor(self):
+    def get_neighbor(self) -> dict[Location, list[Location]]:
         return self.neighbors
