@@ -4,6 +4,7 @@ from utils_classes import Drone, Drone_Parser
 from utils_classes import Location, Location_parser
 from utils_classes import Graph
 from graphics import live
+from solver import solve
 
 
 def read_file(file_name: str):
@@ -68,9 +69,18 @@ if __name__ == "__main__":
             for v in value:
                 print(f"- {v.get_name()}")
 
-        live.init_board(list_drone, graph)
+        #live.init_board(list_drone, graph)
 
         # algo testing
+        #for i in range(0, 10):
+        #    list_drone[0].set_coord((i, 0))
+        #    live.init_board(list_drone, graph)
+
+
+        #while true take drone n, then do Dijkstra algo
+        solve(graph, (0, 0))
+
+
     except Exception as e:
         print(f"An error occurred: {e}")
     except (KeyboardInterrupt, EOFError) as e:

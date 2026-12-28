@@ -10,6 +10,9 @@ class Drone():
     def get_nbr(self) -> int:
         return self._nbr
 
+    def set_coord(self, new_coord: tuple[int, int]) -> None:
+        self._coord = new_coord
+
 
 class Drone_Parser():
     def __init__(self) -> None:
