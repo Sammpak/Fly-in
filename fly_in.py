@@ -85,8 +85,7 @@ if __name__ == "__main__":
         #    live.init_board(list_drone, graph)
 
 
-        #while true take drone n, then do Dijkstra algo
-        solve(graph, start_node, end_node)
+        best_path = solve(graph, start_node, end_node)
 
 
     except Exception as e:

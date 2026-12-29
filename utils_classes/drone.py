@@ -1,8 +1,10 @@
 # nb_drone
+from utils_classes import Location
 class Drone():
     def __init__(self, coord: tuple[int, int], nbr: int) -> None:
         self._coord: tuple[int, int] = coord
         self._nbr: int = nbr
+        self._index = 0
 
     def get_coord(self) -> tuple[int, int]:
         return self._coord
@@ -12,6 +14,20 @@ class Drone():
 
     def set_coord(self, new_coord: tuple[int, int]) -> None:
         self._coord = new_coord
+
+    def move(self, path: list[Location]) -> None:
+        self._index += 1
+        self.set_coord(path[self._index].get_coords())
+
+    def get_index(self) -> int:
+        return self._index
+
+    def has_arrived(self, path: list[Location]) -> bool:
+        len_path: int = len(path) - 1
+        if self.get_coord() == path[len_path].get_coords():
+            return True
+        else:
+            return False
 
 
 class Drone_Parser():

@@ -42,3 +42,5 @@ def solve(graph:  dict[Location, list[Location]], start_node: Location, end_node
     print(" \n soluce")
     for p in path:
         print(p.get_name())
+
+    return path
