@@ -11,7 +11,9 @@ def read_file(file_name: str):
     drone_parser = Drone_Parser()
     connection_parser: list[Connection] = Connection_parser()
     location_parser: list[Location] = Location_parser()
-
+    start_node: Location
+    end_node: Location
+    
     with open(file_name, "r") as file:
         for line in file:
             line = line.strip()
@@ -21,8 +23,13 @@ def read_file(file_name: str):
                 drone_parser.parse_line(line)
             elif line.startswith("connection"):
                 connection_parser.parse_line(line)
-            elif line.startswith(("hub:", "start_hub:", "end_hub:")):
+            elif line.startswith("hub:"):
                 location_parser.parse_line(line)
+            elif line.startswith("start_hub:"):
+                start_node = location_parser.parse_line(line)
+            elif line.startswith( "end_hub:"):
+                end_node = location_parser.parse_line(line)
+
 
     list_drone: list[Drone] = drone_parser.get_drone((0, 0))
     # link neightboor
@@ -30,7 +37,9 @@ def read_file(file_name: str):
     graph.link_neighbor(connection_parser.connections,
                         location_parser.locations)
 
-    return (list_drone,
+    return (start_node,
+            end_node,
+            list_drone,
             connection_parser,
             location_parser,
             graph.get_neighbor())
@@ -47,8 +56,7 @@ if __name__ == "__main__":
         location_parser: Location_parser
         graph: dict[Location, list[Location]]
 
-        list_drone, connection_parser, location_parser, graph = read_file(
-            sys.argv[1])
+        start_node, end_node, list_drone, connection_parser, location_parser, graph = read_file(sys.argv[1])
 
         print("List connection :")
         for con in connection_parser.connections:
@@ -78,7 +86,7 @@ if __name__ == "__main__":
 
 
         #while true take drone n, then do Dijkstra algo
-        solve(graph, (0, 0))
+        solve(graph, start_node, end_node)
 
 
     except Exception as e:

@@ -1,15 +1,10 @@
 from utils_classes import Location
 import heapq
 
-def solve(graph:  dict[Location, list[Location]], start: tuple[int, int]):
+def solve(graph:  dict[Location, list[Location]], start_node: Location, end_node: Location):
     print("solving with dijkstra")
-    print(f"start loc {start}")
-
-
-    # this is temp
-    start_node = next(node for node in graph if node._coords == start)
-    goal = (3, 0)
-    goal_node = next(node for node in graph if node.get_coords() == goal)
+    print("start dans graph :", start_node in graph)
+    print("end dans graph :", end_node in graph)
 
     # carnet de note maomao
     dist: dict[Location, float] = {node: float('inf') for node in graph}
@@ -19,7 +14,7 @@ def solve(graph:  dict[Location, list[Location]], start: tuple[int, int]):
     # only start in it
     # 1:    distance depuis start, 2: zone coord, 3 voisin
 
-    queue: list[tuple[float, tuple[int, int], Location]] = [(0, start, start_node)]
+    queue: list[tuple[float, tuple[int, int], Location]] = [(0, start_node.get_coords(), start_node)]
 
     previous: dict[Location, Location] = {}
 
@@ -39,11 +34,11 @@ def solve(graph:  dict[Location, list[Location]], start: tuple[int, int]):
                     heapq.heappush(queue, (new_dist, neighbor.get_coords(), neighbor))
 
     # remonte le chemin
-    path = [goal_node]
+    path = [end_node]
     while path[-1] in previous:
         path.append(previous[path[-1]])
     path.reverse()
 
-    print("soluce")
+    print(" \n soluce")
     for p in path:
         print(p.get_name())

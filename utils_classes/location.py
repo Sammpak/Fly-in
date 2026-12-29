@@ -47,7 +47,7 @@ class Location_parser():
             if location.get_name() == name:
                 raise ValueError(f"nom déjà utilisé: {name}")
 
-    def parse_line(self, line: str) -> None:
+    def parse_line(self, line: str) -> Location:
         hub, data = line.split(":", 1)
         # name, coord
         parts = data.split(maxsplit=3)
@@ -84,8 +84,9 @@ class Location_parser():
                 else:
                     raise ValueError(f"option inconnue: {key}")
 
-        self.locations.append(
-            Location(name, coords, zone, color, max_drones))
+        location = Location(name, coords, zone, color, max_drones)
+        self.locations.append(location)
+        return location
 
     def show_loc(self) -> None:
         for loc in self.locations:
