@@ -1,4 +1,5 @@
-PYTHON := python3
+PYTHON := py -3.12
+#PYTHON := python3
 MAIN := fly_in.py
 CONFIG := 01_linear_path.txt
 

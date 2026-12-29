@@ -26,6 +26,15 @@ class Location:
     def get_max_drones(self) -> int:
         return self._max_drones
 
+    def get_zone_value(self) -> int:
+        if self.get_zone() == "normal" or self.get_zone() == "priority":
+            return 1
+        elif self.get_zone() == "restricted":
+            return 2
+        elif self.get_zone() == "blocked":
+            return 100000
+        else:
+            raise Exception("Error priority")
 
 class Location_parser():
     def __init__(self) -> None:
