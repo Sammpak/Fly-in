@@ -10,6 +10,7 @@ class Location:
         self._zone = zone
         self._color = color
         self._max_drones = max_drones
+        self._drone_at_pose = 0
 
     def get_name(self) -> str:
         return self._name
@@ -35,6 +36,27 @@ class Location:
             return 100000
         else:
             raise Exception("Error priority")
+
+    def add_drone_to_loc(self) -> None:
+        self._drone_at_pose += 1
+
+    def remove_drone_from_loc(self) -> None:
+        self._drone_at_pose -= 1
+
+    def nbr_drone_at_pose(self) -> int:
+        return self._drone_at_pose
+
+    def can_drone_enter(self) -> bool:
+#        if self._drone_at_pose >= self._max_drones:
+#            return False
+#        return True
+        return True
+
+    def is_loc_end(self) -> bool:
+        if self.get_name == "goal":
+            return True
+        return False
+
 
 class Location_parser():
     def __init__(self) -> None:
