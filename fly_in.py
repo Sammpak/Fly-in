@@ -1,10 +1,60 @@
 import sys
 from utils_classes import Connection, Connection_parser
-from utils_classes import Drone, Drone_Parser
+from utils_classes import Drone, Drone_Parser, Drone_Manager
 from utils_classes import Location, Location_parser
 from utils_classes import Graph
 from graphics import live
 from solver import solve
+import time
+
+
+def run(
+    list_drone: list[Drone],
+    graph: dict[Location, list[Location]],
+    start_node: Location,
+    end_node: Location,
+) -> None:
+    best_path = solve(graph, start_node, end_node)
+    print("best path OK")
+    d_manager = Drone_Manager(list_drone, best_path)
+    print("D manager ok")
+
+    while d_manager._drones:
+        #test
+        print("turn")
+        current_drone: Drone = d_manager.get_current_drone()
+        current_drone_loc: Location = d_manager.get_drone_loc(current_drone)
+
+        print(f"- Currently moving: {current_drone.get_nbr()}")
+        print(f"- Drone current pos: {current_drone_loc.get_coords()}")
+
+        # Find where the drone currently is on the path
+        current_idx = d_manager._path.index(current_drone_loc)
+
+        # Check if there is a next step available
+        if current_idx + 1 < len(d_manager._path):
+            next_loc = d_manager._path[current_idx + 1]
+
+            if next_loc.can_drone_enter():
+                print("- Drone can move")
+                d_manager.move_drone(
+                    current_drone, next_loc, current_drone_loc, end_node
+                )
+                print("Drone did something")
+            else:
+                print("- Path blocked, waiting...")
+                d_manager.next_drone()
+
+        print("move done")
+        time.sleep(1)
+
+
+        
+
+
+
+
+
 
 
 def read_file(file_name: str):
@@ -86,6 +136,19 @@ if __name__ == "__main__":
 
 
         best_path = solve(graph, start_node, end_node)
+        print(" \n soluce")
+        for p in best_path:
+            print(p.get_name())
+
+
+        # simulate move:
+        print("\n \n  Simulate move")
+
+
+        # foreach turn, move 1 drone, then go to next drone
+
+        run(list_drone, graph, start_node, end_node)
+
 
 
     except Exception as e:
